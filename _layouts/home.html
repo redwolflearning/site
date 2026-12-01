@@ -157,6 +157,68 @@ layout: default
     <p><a class="btn btn-navy" href="https://www.pinterest.com/redwolflearning/">Follow on Pinterest</a></p>
   </div>
 
+<!-- sled-scene:start -->
+<div class="sled-scene" aria-hidden="true">
+  <svg id="sledSvg" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax meet" role="presentation">
+    <rect x="0" y="0" width="1200" height="230" fill="#eef6fc"/>
+    <path d="M0,128 C200,78 380,142 620,108 C860,74 1020,136 1200,100 L1200,230 L0,230 Z" fill="#dceefb"/>
+    <g transform="translate(168,104)"><rect x="-3" y="0" width="6" height="9" fill="#7a4a21"/><polygon points="0,-24 12,-4 -12,-4" fill="#2e6b46"/><polygon points="0,-36 9,-15 -9,-15" fill="#2e6b46"/></g>
+    <g transform="translate(706,88)"><rect x="-3" y="0" width="6" height="9" fill="#7a4a21"/><polygon points="0,-24 12,-4 -12,-4" fill="#2e6b46"/><polygon points="0,-36 9,-15 -9,-15" fill="#2e6b46"/></g>
+    <g transform="translate(1014,108)"><rect x="-3" y="0" width="6" height="9" fill="#7a4a21"/><polygon points="0,-24 12,-4 -12,-4" fill="#2e6b46"/><polygon points="0,-36 9,-15 -9,-15" fill="#2e6b46"/></g>
+    <path d="M0,168 C180,116 400,192 640,156 C880,120 1030,186 1200,150 L1200,230 L0,230 Z" fill="#ffffff"/>
+    <path id="run1" d="M52,96 C150,104 238,150 322,206" fill="none" stroke="#cfe6f7" stroke-width="6" stroke-linecap="round"/>
+    <path id="run2" d="M492,74 C592,84 676,138 764,208" fill="none" stroke="#cfe6f7" stroke-width="6" stroke-linecap="round"/>
+    <path id="run3" d="M892,86 C988,96 1068,146 1150,204" fill="none" stroke="#cfe6f7" stroke-width="6" stroke-linecap="round"/>
+    <image id="sledWolf" href="{{ "/assets/images/wolf-sled.png" | relative_url }}" width="118" height="124" opacity="0"/>
+  </svg>
+</div>
+<style>
+.sled-scene{margin-top:2.5rem;line-height:0}
+.sled-scene svg{width:100%;height:auto;display:block}
+</style>
+<script>
+(function(){
+  var img = document.getElementById('sledWolf');
+  if(!img) return;
+  var runs = [document.getElementById('run1'), document.getElementById('run2'), document.getElementById('run3')];
+  var W = 118, H = 124;
+  function place(path, t){
+    var L = path.getTotalLength();
+    var p = path.getPointAtLength(L * t);
+    var p2 = path.getPointAtLength(Math.min(L, L * t + 2));
+    var ang = Math.atan2(p2.y - p.y, p2.x - p.x) * 180 / Math.PI;
+    img.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ') rotate(' + ang + ') translate(' + (-W/2) + ',' + (-H + 10) + ')');
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    img.setAttribute('opacity', '1');
+    place(runs[1], 0);
+    return;
+  }
+  var last = -1;
+  function run(){
+    var i;
+    do { i = Math.floor(Math.random() * runs.length); } while (i === last);
+    last = i;
+    var path = runs[i];
+    img.setAttribute('opacity', '1');
+    var dur = 2600 + Math.random() * 700;
+    var t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      place(path, t * t);
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        img.setAttribute('opacity', '0');
+        setTimeout(run, 3500 + Math.random() * 5500);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  setTimeout(run, 1200);
+})();
+</script>
+<!-- sled-scene:end -->
 </div>
 
 <script>
@@ -206,6 +268,7 @@ layout: default
   render();
 })();
 </script>
+
 
 
 
